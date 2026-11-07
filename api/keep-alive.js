@@ -1,6 +1,9 @@
 import { createClient } from '@supabase/supabase-js'
+import { guardPause } from './_pause.js'
 
 export default async function handler(req, res) {
+  if (guardPause(req, res)) return // service suspendu (APP_PAUSED=true) : 503
+
   const supabaseUrl = process.env.VITE_SUPABASE_URL
   const supabaseKey = process.env.VITE_SUPABASE_ANON_KEY
 
